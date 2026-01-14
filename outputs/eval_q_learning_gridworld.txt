@@ -1,0 +1,6 @@
+Agent: q_learning
+Env: gridworld
+Episodes: 100
+Average Reward: 83.00 +/- 0.00
+Average Length: 18.00
+Success Rate: 1.0000

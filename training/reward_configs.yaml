@@ -1,0 +1,35 @@
+# Reward Engineering Configurations for Robot Navigation
+# Demonstrates how different reward structures affect learning behavior
+
+# 1. Sparse Rewards (Hardest to learn, "True" objective)
+# Agent only gets reward when reaching the goal.
+sparse:
+  goal_reward: 100.0
+  collision_penalty: -10.0
+  step_penalty: -0.1
+  distance_shaping_coef: 0.0
+
+# 2. Dense Rewards (Easier to learn, potential for sub-optimality)
+# Agent gets continuous feedback based on distance.
+dense:
+  goal_reward: 50.0
+  collision_penalty: -20.0
+  step_penalty: -0.05
+  distance_shaping_coef: 1.0 # Reward = (old_dist - new_dist) * coef
+
+# 3. Efficiency Focused (Encourages speed and smoothness)
+# Higher step penalty to force shorter paths.
+efficiency:
+  goal_reward: 100.0
+  collision_penalty: -50.0 # High penalty to ensure safety
+  step_penalty: -0.5 # Aggressive step penalty for speed
+  distance_shaping_coef: 0.5
+
+# 4. Shaped Rewards (Balanced)
+# Combination of distance progress and final success.
+shaped:
+  goal_reward: 100.0
+  collision_penalty: -10.0
+  step_penalty: -0.05
+  distance_shaping_coef: 2.0
+  angle_bonus: 0.1 # Bonus for facing the goal

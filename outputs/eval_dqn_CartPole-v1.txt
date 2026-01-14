@@ -1,0 +1,6 @@
+Agent: dqn
+Env: CartPole-v1
+Episodes: 100
+Average Reward: 229.52 +/- 3.16
+Average Length: 229.52
+Success Rate: 1.0000
